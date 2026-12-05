@@ -43,7 +43,7 @@ python -m http.server 8080
 
 ## 部署到 GitHub Pages
 
-1. 仓库 Settings → Pages → Source 选择 `web/` 目录（Deploy from a branch 模式下选 `main` 分支、`web` 文件夹）
+1. 仓库 Settings → Pages → Source 选「Deploy from a branch」，Branch 选 `master`、Folder 选 `docs/`，Save
 2. 或用 Actions：`.github/workflows/pages.yml`（如启用）自动部署
 3. 访问 `https://<用户名>.github.io/<仓库名>/`
 
