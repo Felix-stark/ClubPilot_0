@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClubPilot · 社团活动 AI 策划助手</title>
+  <link rel="stylesheet" href="css/style.css?v=5" />
+</head>
+<body>
+  <!-- 顶部：社团切换器 + 导航 -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="logo">✈️ ClubPilot</span>
+    </div>
+    <label class="club-switch">
+      当前社团：
+      <select id="clubSelect" title="切换社团"></select>
+    </label>
+    <button id="clubManageBtn" class="btn ghost small" type="button">管理社团</button>
+  </header>
+
+  <nav class="navbar">
+    <a href="#/workflow" data-nav="workflow">生成方案</a>
+    <a href="#/import" data-nav="import">资料导入</a>
+    <a href="#/search" data-nav="search">关键词检索</a>
+    <a href="#/rules" data-nav="rules">规则库</a>
+    <a href="#/export" data-nav="export">导出材料</a>
+    <a href="#/settings" data-nav="settings">设置</a>
+  </nav>
+
+  <main id="view" class="view">
+    <!-- 视图由 app.js 动态渲染 -->
+  </main>
+
+  <!-- 全局提示 -->
+  <div id="toast" class="toast" hidden></div>
+
+  <!-- 全局加载遮罩 -->
+  <div id="loading" class="loading" hidden>
+    <div class="spinner"></div>
+    <p id="loadingText">处理中…</p>
+  </div>
+
+  <footer class="footer">
+    <p>ClubPilot MVP · 数据仅存于本浏览器 IndexedDB · API Key 绝不离开本机代码</p>
+  </footer>
+
+  <!-- vendor 库：以全局变量供 ES Module 引用（module 脚本默认 defer，晚于 classic 脚本执行） -->
+  <script src="vendor/pdf.min.js"></script>
+  <script src="vendor/mammoth.browser.min.js"></script>
+  <script type="module" src="js/app.js?v=5"></script>
+</body>
+</html>

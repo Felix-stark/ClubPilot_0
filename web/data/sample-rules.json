@@ -1,0 +1,101 @@
+[
+  {
+    "id": "R-BUDGET-01",
+    "category": "预算",
+    "title": "单场活动预算上限",
+    "check": { "type": "max", "field": "budget.total", "value": 2000 },
+    "severity": "error",
+    "suggestion": "压缩预算至 2000 元以内，或提交专项经费申请",
+    "source": { "file": "校园活动管理办法", "page": 1, "quote": "单场活动经费原则上不超过2000元" }
+  },
+  {
+    "id": "R-BUDGET-02",
+    "category": "材料",
+    "title": "预算表须附经费凭证",
+    "check": { "type": "required", "field": "budget.items" },
+    "severity": "error",
+    "suggestion": "补充预算明细（budget.items 不得为空）",
+    "source": { "file": "审批材料清单", "page": 2, "quote": "预算表须附经费凭证" }
+  },
+  {
+    "id": "R-ATTEND-01",
+    "category": "容量",
+    "title": "活动人数不得少于 10 人",
+    "check": { "type": "min", "field": "expectedAttendees", "value": 10 },
+    "severity": "warn",
+    "suggestion": "人数过少，可考虑与其他社团合办",
+    "source": { "file": "校园活动管理办法", "page": 1, "quote": "参与人数低于10人的活动不予以立项" }
+  },
+  {
+    "id": "R-VENUE-01",
+    "category": "容量",
+    "title": "人数不得超过场地容量 300 人",
+    "check": { "type": "max", "field": "expectedAttendees", "value": 300 },
+    "severity": "error",
+    "suggestion": "更换场地或分场次举办",
+    "source": { "file": "场地使用规定", "page": 3, "quote": "活动室容量300人，超出不予批准" }
+  },
+  {
+    "id": "R-VENUE-02",
+    "category": "场地",
+    "title": "必须填写活动场地",
+    "check": { "type": "required", "field": "venue" },
+    "severity": "error",
+    "suggestion": "补充活动场地信息",
+    "source": { "file": "审批材料清单", "page": 1, "quote": "场地信息为必填项" }
+  },
+  {
+    "id": "R-TIME-01",
+    "category": "时间",
+    "title": "活动须在 7:00—22:00 之间",
+    "check": { "type": "timeRange", "field": "startTime", "start": "07:00", "end": "22:00" },
+    "severity": "error",
+    "suggestion": "调整活动时间至规定时段内",
+    "source": { "file": "校园活动管理办法", "page": 2, "quote": "活动时间原则上安排在7:00至22:00" }
+  },
+  {
+    "id": "R-TIME-02",
+    "category": "时间",
+    "title": "结束时间须晚于开始时间",
+    "check": { "type": "timeRange", "field": "endTime", "after": "startTime" },
+    "severity": "error",
+    "suggestion": "检查时间填写是否有误",
+    "source": { "file": "审批材料清单", "page": 2, "quote": "开始时间须早于结束时间" }
+  },
+  {
+    "id": "R-MAT-01",
+    "category": "材料",
+    "title": "必备审批材料齐全",
+    "check": {
+      "type": "required",
+      "field": "materialsPrepared",
+      "items": ["活动策划书", "安全预案", "经费凭证", "场地使用申请"]
+    },
+    "severity": "error",
+    "suggestion": "补齐缺失的必备材料后重新提交",
+    "source": { "file": "审批材料清单", "page": 1, "quote": "立项须提交策划书、安全预案、经费凭证与场地申请" }
+  },
+  {
+    "id": "R-SAFE-01",
+    "category": "安全",
+    "title": "高风险活动须附安全预案",
+    "check": {
+      "type": "required",
+      "field": "materialsPrepared",
+      "conditionalOn": "risks",
+      "items": ["安全预案"]
+    },
+    "severity": "error",
+    "suggestion": "方案含风险项，必须附安全预案",
+    "source": { "file": "安全管理规定", "page": 4, "quote": "涉及人群众多或户外环节的活动须制定安全预案" }
+  },
+  {
+    "id": "R-PUB-01",
+    "category": "宣传",
+    "title": "宣传材料须先审核后发布",
+    "check": { "type": "custom", "field": "publicity", "reserved": true },
+    "severity": "warn",
+    "suggestion": "发布前将宣传文案提交社团指导老师审核",
+    "source": { "file": "宣传管理办法", "page": 2, "quote": "海报、推文须先审后发" }
+  }
+]
