@@ -18,12 +18,12 @@
 **需要本地服务器**（ES Modules 与 fetch 不支持 `file://` 直开）：
 
 ```bash
-cd web
+cd docs
 python -m http.server 8080
 # 浏览器打开 http://localhost:8080
 ```
 
-或使用 Node：`npx serve web`。
+或使用 Node：`npx serve docs`。
 
 ## 使用流程
 
@@ -50,7 +50,7 @@ python -m http.server 8080
 ## 目录结构
 
 ```
-web/
+docs/
 ├── index.html            入口页
 ├── css/style.css        样式（移动端优先，含打印样式）
 ├── js/

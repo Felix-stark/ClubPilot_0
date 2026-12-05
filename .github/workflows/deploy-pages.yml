@@ -28,6 +28,6 @@ jobs:
       # 把 web/ 目录作为发布产物上传（作为站点根）
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: 'web'
+          path: 'docs'
 
       - uses: actions/deploy-pages@v4
