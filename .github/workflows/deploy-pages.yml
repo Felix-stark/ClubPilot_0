@@ -1,4 +1,4 @@
-# GitHub Pages 部署：自动把 web/ 目录作为站点根目录发布
+# GitHub Pages 部署：自动把 docs/ 目录作为站点根目录发布
 # 启用后每次 push 到 master 都会自动重新部署
 name: Deploy web to GitHub Pages
 
@@ -25,7 +25,7 @@ jobs:
       # 检测项目站点基路径（自动处理 /ClubPilot_0/ 子路径）
       - uses: actions/configure-pages@v5
 
-      # 把 web/ 目录作为发布产物上传（作为站点根）
+      # 把 docs/ 目录作为发布产物上传（作为站点根）
       - uses: actions/upload-pages-artifact@v3
         with:
           path: 'docs'
