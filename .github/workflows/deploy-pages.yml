@@ -14,8 +14,10 @@ permissions:
   actions: write   # 清理上次失败/重跑残留的 artifact
 
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  # 用独立分组，避免与内置的 pages-build-deployment（同样占用 "pages" 组）
+  # 互相排队/取消，导致本工作流的运行被直接丢弃
+  group: pages-docs
+  cancel-in-progress: false
 
 jobs:
   deploy:
@@ -23,15 +25,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # 清理残留的 github-pages artifact：
-      # 部署失败或重跑 jobs 会留下同名产物，deploy-pages 遇到多个同
-      # 名 artifact 会报 "Multiple artifacts named github-pages" 而拒绝部署
+      # 清理本次运行里残留的 github-pages artifact：
+      # 重跑任务时上一次 attempt 的产物仍留在同一个 run 中，
+      # deploy-pages 发现同名 artifact 有 2 个会直接报错拒绝部署。
+      # 只删本 run 的，避免误删内置 pages-build-deployment 的产物
       - uses: actions/github-script@v7
         with:
           script: |
-            const { data } = await github.rest.actions.listArtifactsForRepo({
+            const { data } = await github.rest.actions.listWorkflowRunArtifacts({
               owner: context.repo.owner,
               repo: context.repo.repo,
+              run_id: context.runId,
               per_page: 100,
             });
             for (const a of data.artifacts) {
